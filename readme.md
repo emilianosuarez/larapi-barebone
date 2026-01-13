@@ -1,115 +1,288 @@
-# Larapi
+# Larapi Barebone
 
-Larapi is an API-friendly fork of Laravel, batteries included. If you want to read a more in-depth description 
-of the offerings and how to do modern API development in Laravel I have written a series of blogposts on the topic.
+Larapi Barebone is a **minimal, API-first Laravel starter** focused on building scalable and maintainable REST APIs.  
+It is a **maintained fork** of the original [esbenp/larapi](https://github.com/esbenp/larapi), which is currently **no longer actively maintained**.
 
-[A Modern REST API in Laravel 12](http://esbenp.github.io/2016/04/11/modern-rest-api-laravel-part-0/)
+This repository keeps the original Larapi philosophy while modernizing the stack, adding **multitenancy support**, and updating or replacing discontinued dependencies.
 
-Larapi comes included with...
-* Laravel 12
-* Laravel Passport for OAuth Authentication, including a proxy for password and refresh-token grants
-* A new directory structure optimized for separating infrastructure and domain code. Groups your controllers, models, etc. by resource-type. 
-[Read more and view the source code here](https://github.com/emilianosuarez/distributed-laravel)
-* [Optimus\Heimdal](https://github.com/emilianosuarez/heimdal): A modern exception handler for APIs with Sentry and Bugsnag integration out-of-the-box
-* [Optimus\Bruno](https://github.com/emilianosuarez/bruno): A base controller class that gives sorting, filtering, eager loading and pagination for your endpoints
-* [Optimus\Genie](https://github.com/emilianosuarez/genie): A base repository class for requesting entities from your database. Includes integration with Bruno.
-* [Optimus\Architect](https://github.com/emilianosuarez/architect): A library for creating advanced structures of related entities
-* [Optimus\ApiConsumer](https://github.com/emilianosuarez/laravel-api-consumer): A small class for making internal API requests 
+Repository: https://github.com/emilianosuarez/larapi-barebone
 
-## Motivation
+---
 
-We maintain a fairly large Laravel API at [Traede](https://traede.com). Our philosophy is to utilize the framework as much as possible. 
-However, we also strongly feel that the amount of people that use Laravel for API development is not as large as it could be. 
-We *feel* that Laravel as a framework tries to focus more on traditional web development (i.e. rendering HTML). We try to modify the framework 
-just a little bit so it is more suited for API development. Larapi is the result of the changes we have made at Traede in order 
-to make Laravel more enjoyable as an API framework.
+## Key Differences from the Original Larapi
 
-## Installation 
+Larapi Barebone diverges from the original Larapi in several important ways:
 
-First clone the repository
+- ✅ **Actively maintained fork** of an unmaintained upstream repository
+- ✅ **Laravel 12 support**
+- ✅ **Built-in multitenancy** via the `Ecosystem` entity
+- ✅ Uses **updated and maintained package forks**, replacing discontinued dependencies
+- ✅ Explicit ecosystem resolution via **request headers**, suitable for multi-application backends
 
-```bash
-git clone https://github.com/emilianosuarez/larapi my-api
+---
+
+## Features
+
+Larapi Barebone includes:
+
+- **Laravel 12**
+- **Laravel Passport** for OAuth authentication  
+  - Proxy support for password and refresh-token grants
+- **Multitenant architecture**
+  - Each request is resolved against an `Ecosystem`
+  - Designed for SaaS and multi-application APIs
+- **API-oriented directory structure**
+  - Separates infrastructure and domain concerns
+  - Groups controllers, models, etc. by resource type
+- **Opinionated API defaults**
+  - Consistent request validation
+  - Structured error handling
+  - Clean REST-oriented patterns
+
+---
+
+## Requirements
+
+- PHP **8.2+**
+- Composer
+- A supported database (MySQL, PostgreSQL, or SQLite)
+- PHP extensions:
+  - `openssl`
+  - `pdo`
+  - `mbstring`
+  - `tokenizer`
+  - `xml`
+  - `ctype`
+  - `json`
+
+---
+
+## Multitenancy & Ecosystem Resolution
+
+Larapi Barebone provides **first-class multitenancy support** using the `Ecosystem` entity.
+
+Every API request must identify the ecosystem it belongs to by sending a **custom HTTP header**.  
+The expected header names are dynamically derived from an environment variable.
+
+### Environment Configuration
+
+Define the following environment variable in your `.env` file.  
+If your application name is `MyApp`, configure it as:
+
+```env
+APP_NAME_REQUEST_HEADER=myapp
 ```
 
-Install dependencies
+### Supported Request Headers
 
+Based on the configuration above, the API will accept **one** of the following headers per request:
+
+- **By ecosystem ID**
+```http
+x-myapp-ecosystem-id: 1
+```
+
+- **By ecosystem name**
+```http
+x-myapp-ecosystem-name: test
+```
+
+Only one of these headers is required.
+
+---
+
+## Architecture Overview
+
+Larapi Barebone follows a simple, API-oriented architecture with a strong separation between domain and infrastructure concerns.
+
+### Ecosystem
+
+The `Ecosystem` entity represents a tenant.  
+Each request is resolved against a single ecosystem, which allows the same API instance to serve multiple applications or environments.
+
+Ecosystem resolution is performed early in the request lifecycle and made available to the rest of the application.
+
+### LoginProxy
+
+Authentication is handled through a `LoginProxy`, which acts as a thin layer on top of Laravel Passport.
+
+Its responsibilities include:
+- Handling login and token refresh flows
+- Mapping Passport credentials to application-specific configuration
+- Centralizing authentication-related logic
+
+### Request Headers
+
+Multitenancy is resolved through custom HTTP headers derived from the `APP_NAME_REQUEST_HEADER` environment variable.
+
+These headers are parsed before request handling and used to:
+- Identify the current ecosystem
+- Scope database queries and authentication
+- Prevent cross-ecosystem data access
+
+---
+
+## Installation
+
+Clone the repository:
+```bash
+git clone https://github.com/emilianosuarez/larapi-barebone my-api
+cd my-api
+```
+
+Install PHP dependencies:
 ```bash
 composer install
 ```
 
-Copy the `.env` file an create an application key
-
+Copy the `.env` file and generate the application key:
+```bash
+cp .env.example .env
+php artisan key:generate
 ```
-cp .env.example .env && php artisan key:generate
-```
 
-Migrate the tables.
-
-```
+Configure your database and required environment variables in `.env`, then run the migrations:
+```bash
 php artisan migrate
 ```
 
-Larapi comes with Passport include as the default authenticatin method. You should now install it using this command.
+---
 
-```
+### Passport Installation
+Larapi Barebone uses Laravel Passport as the default authentication method.
+
+Install Passport by running:
+```bash
 php artisan passport:install
 ```
 
-Copy-paste the generated secrets and IDs into your `.env` file like so.
-
-```
+This command will generate client IDs and secrets.
+Copy them into your `.env` file:
+```bash
 PERSONAL_CLIENT_ID=1
 PERSONAL_CLIENT_SECRET=mR7k7ITv4f7DJqkwtfEOythkUAsy4GJ622hPkxe6
+
 PASSWORD_CLIENT_ID=2
 PASSWORD_CLIENT_SECRET=FJWQRS3PQj6atM6fz5f6AtDboo59toGplcuUYrKL
 ```
 
-If you want to save it elsewhere or change the naming be sure to modify the LoginProxy in `infrastructure/Auth/LoginProxy.php`
-
-## Test installation
-
-You can quickly test if the authentication works by creating an user using the include command.
-
-```bash
-php artisan users:add Emiliano emilano@email.com 1234
+If you want to store these values elsewhere or change the variable names, update the LoginProxy implementation:
+```
+infrastructure/Auth/LoginProxy.php
 ```
 
-Now serve your application and try to request a token using cURL
+---
 
+### Test Installation
+
+Create a test user using the built-in command:
+```bash
+php artisan users:add John john@email.com 1234
+```
+
+Start the local development server:
 ```bash
 php artisan serve
-curl -X POST http://localhost:8000/login -H 'Content-Type:application/json' -d '
-{
-    "email":"emiliano@email.com",
-    "password":"1234"
-}'
 ```
 
-This should return a token.
-
-```json
-{"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImM0MWZiOWFjZjkyZmRiY2RhYjE0ZmEwYTFlMzMwYjBjYTEwMmRiMTA1ZGI4MmZjYzllZGUwMjRiNzI2MjA2YjRhZDU4MGZhMjUxODU2Y2RkIn0.eyJhdWQiOiIyIiwianRpIjoiYzQxZmI5YWNmOTJmZGJjZGFiMTRmYTBhMWUzMzBiMGNhMTAyZGIxMDVkYjgyZmNjOWVkZTAyNGI3MjYyMDZiNGFkNTgwZmEyNTE4NTZjZGQiLCJpYXQiOjE0ODk5NTM3MDYsIm5iZiI6MTQ4OTk1MzcwNiwiZXhwIjoxNDg5OTU0MzA2LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.SmsEyCEXBiwSgl0yMcjvCxoZ2a_7D6GDJTxTs_J-6yzUeJkOofrSV7RRafO3VvUckrNqy5sGgglrwGH_HN7_lNPU6XcgaaNzbzf-g7vCSzCicJiYZVzxqJpZVwqQ4WIQrc0lYdk7suZ7hwQulOD_Z79JhBNh1KSAyo3ABWHiRjh9NR_-iAjvlCohh7nAETDeVqoMrR99m3fwQYOjdtvRBHJ8Ei-Kx3Gn1DyOXyh8eGa5-yDtj-ZVI9x66YMXlm8wk4IMA_Oh7KJISfdpoQs4fPyrGsFAxQMFp02qEW2fzKl2eesZeiIAyDGWE4StHsuY3E4jZL0P-pjv08j5W4CBP0P64gkNw_GdbxlPPA-qZUzJlc3EtjrzZ9WZq3JAKKCGy5I1jHECDOqaQ1z7axm6rmxRWmXmRGwwkne8QxfPlXsN0sm5q98mJckeqCLUuir1VPyFn5Z-B7D80-sc7Zm-7zi-awJtZUGMcHSo_yNHXjVGcbJwFk04xoIL2QzMXpOVPLaUdlBp_obCJhdzT5Bx0o5SDdK2LwgEwbMkksqmrTJ7ypoezsc3ihVQIrMelK2lNfkH_cDcVdD3ub8oFTthbA62U6atXaIADcsgTCgOtgQ2uXTIko_btjECgL35LZDd8UxiyQT3w-pDrELGDPx17DQCsIZDJ8mC1s6E0d7EPsA","expires_in":600}
-```
-
-Now try to request all users `GET /users` using the newly issued token.
-
+Request an access token (remember to include the ecosystem header):
 ```bash
-curl http://localhost:8000/users -H 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImM0MWZiOWFjZjkyZmRiY2RhYjE0ZmEwYTFlMzMwYjBjYTEwMmRiMTA1ZGI4MmZjYzllZGUwMjRiNzI2MjA2YjRhZDU4MGZhMjUxODU2Y2RkIn0.eyJhdWQiOiIyIiwianRpIjoiYzQxZmI5YWNmOTJmZGJjZGFiMTRmYTBhMWUzMzBiMGNhMTAyZGIxMDVkYjgyZmNjOWVkZTAyNGI3MjYyMDZiNGFkNTgwZmEyNTE4NTZjZGQiLCJpYXQiOjE0ODk5NTM3MDYsIm5iZiI6MTQ4OTk1MzcwNiwiZXhwIjoxNDg5OTU0MzA2LCJzdWIiOiIxIiwic2NvcGVzIjpbXX0.SmsEyCEXBiwSgl0yMcjvCxoZ2a_7D6GDJTxTs_J-6yzUeJkOofrSV7RRafO3VvUckrNqy5sGgglrwGH_HN7_lNPU6XcgaaNzbzf-g7vCSzCicJiYZVzxqJpZVwqQ4WIQrc0lYdk7suZ7hwQulOD_Z79JhBNh1KSAyo3ABWHiRjh9NR_-iAjvlCohh7nAETDeVqoMrR99m3fwQYOjdtvRBHJ8Ei-Kx3Gn1DyOXyh8eGa5-yDtj-ZVI9x66YMXlm8wk4IMA_Oh7KJISfdpoQs4fPyrGsFAxQMFp02qEW2fzKl2eesZeiIAyDGWE4StHsuY3E4jZL0P-pjv08j5W4CBP0P64gkNw_GdbxlPPA-qZUzJlc3EtjrzZ9WZq3JAKKCGy5I1jHECDOqaQ1z7axm6rmxRWmXmRGwwkne8QxfPlXsN0sm5q98mJckeqCLUuir1VPyFn5Z-B7D80-sc7Zm-7zi-awJtZUGMcHSo_yNHXjVGcbJwFk04xoIL2QzMXpOVPLaUdlBp_obCJhdzT5Bx0o5SDdK2LwgEwbMkksqmrTJ7ypoezsc3ihVQIrMelK2lNfkH_cDcVdD3ub8oFTthbA62U6atXaIADcsgTCgOtgQ2uXTIko_btjECgL35LZDd8UxiyQT3w-pDrELGDPx17DQCsIZDJ8mC1s6E0d7EPsA'
+curl --location --request POST http://localhost:8000/login \
+  --header 'Content-Type: application/json' \
+  --header 'x-myapp-ecosystem-id: 1' \
+  --data-raw '{
+    "email": "john@email.com",
+    "password": "1234"
+  }'
 ```
 
-This should return a response like so
-
-```json
-{"users":[{"id":1,"name":"Emiliano","email":"emiliano@email.com","created_at":"2025-06-05 19:59:15","updated_at":"2025-06-05 19:59:15"}]}
+A successful response will return an access token:
+```bash
+{
+  "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIs...",
+  "expires_in": 600
+}
 ```
 
-You can refresh a new token by requesting `POST /login/refresh` and logout using `POST /logout`
+---
+
+Authenticated Request Example
+
+Use the issued token to access protected endpoints:
+```bash
+curl http://localhost:8000/users \
+  -H 'Authorization: Bearer YOUR_ACCESS_TOKEN'
+```
+
+Expected response:
+```bash
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John",
+      "email": "john@email.com",
+      "created_at": "2026-01-12 19:59:15",
+      "updated_at": "2026-01-12 19:59:15"
+    }
+  ]
+}
+```
+
+You can refresh the token using:
+```bash
+POST /login/refresh
+```
+
+And revoke it using:
+```bash
+POST /logout
+```
+
+---
+
+## Motivation
+
+Larapi Barebone exists to support **API-first and multi-tenant Laravel applications** with minimal overhead.
+
+While Laravel is extremely powerful, its defaults still lean toward traditional web applications (HTML rendering, sessions, etc.).  
+This project aims to slightly reshape the framework to better fit:
+
+- REST APIs
+- SaaS-style architectures
+- Multi-application backends
+- Long-lived, maintainable codebases
+
+The result is a **lean but opinionated foundation** for modern Laravel APIs.
+
+---
+
+## Roadmap
+
+- Improve ecosystem resolution and validation
+- Add automated tests for multitenancy and authentication flows
+
+
+---
+
+## Upstream & Credits
+
+This project is based on the original **Larapi** by [Esben Petersen](https://github.com/esbenp):
+
+- Original repository: https://github.com/esbenp/larapi
+
+All credit for the original concept and foundation goes to the upstream author.  
+This fork exists to ensure compatibility with modern Laravel versions and evolving API requirements.
+
+---
 
 ## Contributing
 
 Please see [CONTRIBUTING](https://github.com/emilianosuarez/architect/blob/master/CONTRIBUTING.md) for details.
 
+---
+
 ## License
 
-The MIT License (MIT). Please see [License File](https://github.com/emilianosuarez/architect/blob/master/LICENSE) for more information.
+This project is open-sourced software licensed under the MIT license.  
+See the [License File](https://github.com/emilianosuarez/architect/blob/master/LICENSE) for more information.
