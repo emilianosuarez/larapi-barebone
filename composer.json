@@ -1,0 +1,64 @@
+{
+    "name": "laravel/laravel",
+    "description": "The Laravel Framework.",
+    "keywords": ["framework", "laravel"],
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": "^8.4",
+        "emilianosuarez/api-consumer": "1.0.0",
+        "emilianosuarez/bruno": "1.0.0",
+        "emilianosuarez/distributed-laravel": "^1.0",
+        "emilianosuarez/genie": "1.0.0",
+        "emilianosuarez/heimdal": "1.0.0",
+        "laravel/framework": "^12.0",
+        "laravel/passport": "^12.0",
+        "predis/predis": "^3.2",
+        "sentry/sentry": "^4.11",
+        "spatie/laravel-permission": "^6.21"
+    },
+    "require-dev": {
+        "fzaninotto/faker": "^1.4",
+        "filp/whoops": "~2.7",
+        "emilianosuarez/larapi-fast": "1.0.0",
+        "mockery/mockery": "1.6.*",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "classmap": [
+            "database"
+        ],
+        "psr-4": {
+            "Api\\": "api/",
+            "Infrastructure\\": "infrastructure/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": [
+            ]
+        }
+    },
+    "scripts": {
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
