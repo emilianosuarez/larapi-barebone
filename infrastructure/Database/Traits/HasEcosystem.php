@@ -15,12 +15,6 @@ trait HasEcosystem
 
         // Eloquent event when a model is created.
         static::saving(function ($model) {
-
-            // logger()->debug('HasEcosystem', [
-            //     'ecosystem' => RequestContext::ecosystemId(),
-            //     'model' => get_class($model),
-            // ]);
-
             // Permite bypass explícito (jobs, seeds, super-admin, etc)
             if (RequestContext::bypassScopes()) {
                 return;

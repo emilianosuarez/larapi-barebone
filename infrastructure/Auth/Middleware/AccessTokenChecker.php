@@ -22,8 +22,11 @@ class AccessTokenChecker
                 $request->headers->set('Authorization', 'Bearer ' . $request->header('Authorization'));
             }
 
-            // Force authentication with api guard
-            $this->authenticate->handle($request, $next, 'api');
+            auth()->shouldUse('api');
+
+            if (! auth()->check()) {
+                throw new UnauthorizedHttpException('Bearer', 'Unauthorized');
+            }
 
             $user = Helper::getAuthUser();
             $activeUser = $user && $user->isActive();
@@ -37,7 +40,6 @@ class AccessTokenChecker
 
             // Le dice a Auth Manager "Este es el usuario autenticado para ESTE request"
             auth()->setUser($user);
-
         } catch (AuthenticationException $e) {
             throw new UnauthorizedHttpException('Bearer', 'Unauthorized');
         }

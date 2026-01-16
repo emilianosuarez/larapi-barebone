@@ -39,6 +39,10 @@ class Helper
 
     public static function setEcosystemSettings($ecosystem = null, $product = null)
     {
+        if (! $ecosystem) {
+            return;
+        }
+
         RequestContext::setEcosystemId($ecosystem->id);
         self::$currentEcosystem = $ecosystem;
         self::setBranding($ecosystem, $product);

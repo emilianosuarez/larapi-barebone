@@ -36,17 +36,13 @@ class Kernel extends HttpKernel
             'set.ecosystem',
         ],
         'api-protected' => [
-            'throttle:api',
-            'bindings',
+            'api-base',
             'auth',
-            'set.ecosystem',
             'acl',
         ],
         'api-owner' => [
-            'throttle:api',
-            'bindings',
+            'api-base',
             'auth',
-            'set.ecosystem',
             'acl',
         ],
     ];

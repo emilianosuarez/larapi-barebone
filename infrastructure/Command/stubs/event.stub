@@ -1,0 +1,21 @@
+<?php
+
+namespace DummyNamespace;
+
+use Infrastructure\Events\Event;
+use BaseModelsNamespace\DummyModel;
+
+class DummyClass extends Event
+{
+    private $modelname;
+
+    public function __construct(DummyModel $modelname)
+    {
+        $this->modelname = $modelname;
+    }
+
+    public function getDummyModel()
+    {
+        return $this->modelname;
+    }
+}

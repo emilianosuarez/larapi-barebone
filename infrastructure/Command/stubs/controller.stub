@@ -1,0 +1,171 @@
+<?php
+
+namespace DummyNamespace;
+
+use Illuminate\Http\Request;
+use Infrastructure\Http\Controller;
+use BaseRequestsNamespace\DummyRequest;
+use BaseServicesNamespace\DummyServiceName;
+use Infrastructure\Transformers\Json;
+
+class DummyClass extends Controller
+{
+    private $dummynameService;
+
+    public function __construct(DummyServiceName $dummynameService)
+    {
+        $this->dummynameService = $dummynameService;
+    }
+
+    /**
+     *  @OA\Get(
+     *      path="/dummynames",
+     *      tags={"dummynames"},
+     *      summary="List all dummynames",
+     *      @OA\Parameter(
+     *          name="filters",
+     *          in="query",
+     *          @OA\Schema(type="string"),
+     *      ),
+     *      security={
+     *          {"oauth2_security": {}},
+     *      },
+     *      @OA\Response(response=200, description="OK"),
+     *      @OA\Response(response=401, description="Unauthorized"),
+     *  )
+     */
+    public function getAll()
+    {
+        $resourceOptions = $this->parseResourceOptions();
+
+        $data = $this->dummynameService->getAll($resourceOptions);
+        $parsedData = $this->parseData($data, $resourceOptions);
+
+        return Json::response($parsedData, 200, $data['pagination']);
+    }
+
+    /**
+     *  @OA\Get(
+     *      path="/dummynames/{id}",
+     *      tags={"dummynames"},
+     *      summary="Fetch a dummyname",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          required=true,
+     *          @OA\Schema(type="integer"),
+     *          description="Dummy ID",
+     *      ),
+     *      @OA\Parameter(
+     *          name="filters",
+     *          in="query",
+     *          @OA\Schema(type="string"),
+     *      ),
+     *      @OA\Response(
+     *          response=200,
+     *          description="OK",
+     *          @OA\JsonContent(ref="#/components/schemas/DummyModelClass")
+     *      ),
+     *      @OA\Response(response=401, description="Unauthorized"),
+     *      @OA\Response(response=404, description="Not found"),
+     *      security={
+     *          {"oauth2_security": {}},
+     *      },
+     *  ),
+     */
+    public function getById($dummynameId)
+    {
+        $resourceOptions = $this->parseResourceOptions();
+
+        $data = $this->dummynameService->getById($dummynameId, $resourceOptions);
+        $parsedData = $this->parseData($data, $resourceOptions);
+
+        return Json::response($parsedData);
+    }
+
+    /**
+     *  @OA\Post(
+     *      path="/dummynames",
+     *      tags={"dummynames"},
+     *      summary="Create a new dummyname",
+     *      @OA\RequestBody(
+     *          @OA\JsonContent(ref="#/components/schemas/DummyModelClass"),
+     *          description="Dummy object"
+     *      ),
+     *      @OA\Response(response=201, description="Created"),
+     *      @OA\Response(response=401, description="Unauthorized"),
+     *      @OA\Response(response=422, description="Data validation error"),
+     *      security={
+     *          {"oauth2_security": {}},
+     *      },
+     *  ),
+     */
+    public function create(DummyRequest $request)
+    {
+        $data = $request->all();
+
+        return Json::response($this->dummynameService->create($data), 201);
+    }
+
+    /**
+     *  @OA\Patch(
+     *      path="/dummynames/{id}",
+     *      tags={"dummynames"},
+     *      summary="Update a dummyname",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          required=true,
+     *          @OA\Schema(type="integer"),
+     *          description="Dummy ID",
+     *      ),
+     *      @OA\RequestBody(
+     *          @OA\JsonContent(ref="#/components/schemas/DummyModelClass"),
+     *          description="Dummy object"
+     *      ),
+     *      security={
+     *          {"oauth2_security": {}},
+     *      },
+     *      @OA\Response(response=204, description="Updated"),
+     *      @OA\Response(response=401, description="Unauthorized"),
+     *      @OA\Response(response=422, description="Data validation error")
+     *  ),
+     */
+    public function update($dummynameId, Request $request)
+    {
+        $resourceOptions = $this->parseResourceOptions();
+
+        $data = $request->all();
+
+        return Json::response($this->dummynameService->update($dummynameId, $data, $resourceOptions));
+    }
+
+    /**
+     *  @OA\Delete(
+     *      path="/dummynames/{id}",
+     *      tags={"dummynames"},
+     *      summary="Delete a dummyname",
+     *      @OA\Parameter(
+     *          name="id",
+     *          in="path",
+     *          required=true,
+     *          @OA\Schema(type="integer"),
+     *          description="Dummy ID",
+     *      ),
+     *      @OA\Response(
+     *          response=204,
+     *          description="Delete a dummyname",
+     *          @OA\JsonContent(ref="#/components/schemas/DummyModelClass")
+     *      ),
+     *      security={
+     *          {"oauth2_security": {}},
+     *      },
+     *  ),
+     */
+    public function delete($dummynameId)
+    {
+        $resourceOptions = $this->parseResourceOptions();
+
+        return Json::response($this->dummynameService->delete($dummynameId, $resourceOptions));
+    }
+}

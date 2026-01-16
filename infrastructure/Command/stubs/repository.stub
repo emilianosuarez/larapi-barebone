@@ -1,0 +1,14 @@
+<?php
+
+namespace DummyNamespace;
+
+use BaseModelsNamespace\DummyModel;
+use Infrastructure\Database\Eloquent\BaseRepository;
+
+class DummyClass extends BaseRepository
+{
+    public function getModel()
+    {
+        return new DummyModel();
+    }
+}

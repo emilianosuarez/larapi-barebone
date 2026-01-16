@@ -1,0 +1,27 @@
+<?php
+
+namespace DummyNamespace;
+
+use Infrastructure\Database\Eloquent\BaseModel;
+
+// Remove this line is the entity doesn't have ecosystem_id field
+use Infrastructure\Database\Traits\HasEcosystem;
+
+/**
+ *  @OA\Schema(
+ *      schema="DummyClass",
+ *      required={},
+ *      @OA\Property(
+ *          property="id",
+ *          type="integer",
+ *          description="ID",
+ *      ),
+ *  )
+ */
+class DummyClass extends BaseModel
+{
+    // Remove this line is the entity doesn't have ecosystem_id field
+    use HasEcosystem;
+
+    protected $fillable = [];
+}

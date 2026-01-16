@@ -1,0 +1,85 @@
+<?php
+
+namespace DummyNamespace;
+
+use Infrastructure\Http\Service;
+use BaseEventsNamespace\DummyModelWasCreated;
+use BaseEventsNamespace\DummyModelWasDeleted;
+use BaseEventsNamespace\DummyModelWasUpdated;
+use BaseExceptionsNamespace\DummyModelNotFoundException;
+use BaseRepositoriesNamespace\DummyModelRepository;
+use Illuminate\Auth\AuthManager;
+use Illuminate\Database\DatabaseManager;
+use Illuminate\Events\Dispatcher;
+
+class DummyClass extends Service
+{
+    protected $auth;
+    private $database;
+    private $dispatcher;
+    private $dummynameRepository;
+
+    public function __construct(
+        AuthManager $auth,
+        DatabaseManager $database,
+        Dispatcher $dispatcher,
+        DummyModelRepository $dummynameRepository
+    ) {
+        $this->auth = $auth;
+        $this->database = $database;
+        $this->dispatcher = $dispatcher;
+        $this->dummynameRepository = $dummynameRepository;
+    }
+
+    public function getAll(array $options = [])
+    {
+        return $this->dummynameRepository->get($options);
+    }
+
+    public function getById($dummynameId, array $options = [])
+    {
+        $dummyname = $this->getRequestedDummyModel($dummynameId, $options);
+
+        return $dummyname;
+    }
+
+    public function create($data)
+    {
+        $dummyname = $this->dummynameRepository->create($data);
+
+        $this->dispatcher->dispatch(new DummyModelWasCreated($dummyname));
+
+        return $dummyname;
+    }
+
+    public function update($dummynameId, array $data, array $options = [])
+    {
+        $dummyname = $this->getRequestedDummyModel($dummynameId, $options);
+
+        $this->dummynameRepository->update($dummyname, $data);
+
+        $this->dispatcher->dispatch(new DummyModelWasUpdated($dummyname));
+
+        return $dummyname;
+    }
+
+    public function delete($dummynameId, array $options = [])
+    {
+        $dummyname = $this->getRequestedDummyModel($dummynameId, $options);
+
+        $this->dummynameRepository->delete($dummynameId, $options);
+
+        $this->dispatcher->dispatch(new DummyModelWasDeleted($dummyname));
+    }
+
+    private function getRequestedDummyModel($dummynameId)
+    {
+        $dummyname = $this->dummynameRepository->getById($dummynameId);
+
+        if (is_null($dummyname)) {
+            throw new DummyModelNotFoundException();
+        }
+
+        return $dummyname;
+    }
+}

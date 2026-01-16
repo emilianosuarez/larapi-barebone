@@ -17,10 +17,6 @@ class EcosystemScope implements Scope
             return;
         }
 
-        // logger()->debug('EcosystemScope', [
-        //     'ecosystem' => RequestContext::ecosystemId(),
-        // ]);
-
         // Si no hay ecosystem en contexto (ej: CLI, tests)
         if (! RequestContext::hasEcosystem()) {
             return;

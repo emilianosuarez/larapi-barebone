@@ -10,8 +10,9 @@ use Api\Ecosystems\Repositories\EcosystemRepository;
 use Illuminate\Auth\AuthManager;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Events\Dispatcher;
+use Infrastructure\Http\Service;
 
-class EcosystemService
+class EcosystemService extends Service
 {
     private $auth;
     private $database;

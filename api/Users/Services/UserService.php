@@ -12,8 +12,9 @@ use Api\Users\Events\UserWasCreated;
 use Api\Users\Events\UserWasDeleted;
 use Api\Users\Events\UserWasUpdated;
 use Api\Users\Repositories\UserRepository;
+use Infrastructure\Http\Service;
 
-class UserService
+class UserService extends Service
 {
     private $auth;
     private $database;

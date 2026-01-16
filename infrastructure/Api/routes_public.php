@@ -1,3 +1,6 @@
 <?php
 
-$router->get('/', 'DefaultApiController@index');
+use Illuminate\Support\Facades\Route;
+use Infrastructure\Api\Controllers\DefaultApiController;
+
+Route::get('/', [DefaultApiController::class, 'index']);

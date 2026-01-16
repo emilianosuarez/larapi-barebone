@@ -3,14 +3,9 @@
 namespace Api\Ecosystems\Models;
 
 use Illuminate\Database\Eloquent\Model;
-// use Infrastructure\Database\Traits\HasEcosystem;
-// use Infrastructure\Database\Traits\HasOwner;
 
 class Ecosystem extends Model
 {
-    // use HasEcosystem;
-    // use HasOwner;
-
     protected $fillable = [
         'name',
         'description',
