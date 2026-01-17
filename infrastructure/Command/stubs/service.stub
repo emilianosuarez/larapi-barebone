@@ -76,7 +76,7 @@ class DummyClass extends Service
     {
         $dummyname = $this->dummynameRepository->getById($dummynameId);
 
-        if (is_null($dummyname)) {
+        if (! $dummyname) {
             throw new DummyModelNotFoundException();
         }
 

@@ -1,9 +1,9 @@
 <?php
 
-$router->group(['middleware' => ['acl']], function ($router) {
-    $router->get('/dummyname', 'DummyController@getAll');
-    $router->get('/dummyname/{id}', 'DummyController@getById');
-    $router->post('/dummyname', 'DummyController@create');
-    $router->patch('/dummyname/{id}', 'DummyController@update');
-    $router->delete('/dummyname/{id}', 'DummyController@delete');
-});
+use BaseControllersNamespace\DummyController;
+
+Route::get('/dummyname', [DummyController::class, 'getAll']);
+Route::get('/dummyname/{id}', [DummyController::class, 'getById']);
+Route::post('/dummyname', [DummyController::class, 'create']);
+Route::patch('/dummyname/{id}', [DummyController::class, 'update']);
+Route::delete('/dummyname/{id}', [DummyController::class, 'delete']);

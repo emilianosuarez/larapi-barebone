@@ -64,7 +64,7 @@ class DummyClass extends Controller
      *      @OA\Response(
      *          response=200,
      *          description="OK",
-     *          @OA\JsonContent(ref="#/components/schemas/DummyModelClass")
+     *          @OA\JsonContent(ref="#/components/schemas/Dummy")
      *      ),
      *      @OA\Response(response=401, description="Unauthorized"),
      *      @OA\Response(response=404, description="Not found"),
