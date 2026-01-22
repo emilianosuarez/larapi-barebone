@@ -27,31 +27,43 @@ class PermissionsTableSeeder extends Seeder
         DB::table('permissions')->truncate();
         DB::table('roles')->truncate();
 
-        $defaultEmail = env('DEFAULT_APP_EMAIL', 'admin@bookler.ai');
+        $defaultEmail = env('DEFAULT_APP_EMAIL', 'admin@larapi-barebone.tech');
 
-
-        $rootAdmin = Role::create(['id' => 1, 'name' => 'root-admin']);
-        $superAdmin = Role::create(['id' => 2, 'name' => 'super-admin']);
+        $superAdmin = Role::create(['id' => 1, 'name' => 'super-admin']);
+        $admin = Role::create(['id' => 2, 'name' => 'admin']);
         $user = Role::create(['id' => 3, 'name' => 'user']);
 
-        $rootPermissions = [
+        $superAdminPermissions = [
+            'ecosystems.create',
             'ecosystems.getAll',
             'ecosystems.getById',
             'ecosystems.delete',
             'ecosystems.update',
+            'permissions.create',
+            'permissions.getAll',
+            'permissions.getById',
+            'permissions.delete',
+            'permissions.update',
+            'roles.create',
+            'roles.getAll',
+            'roles.getById',
+            'roles.delete',
+            'roles.update',
+            'rolesPermissions.addPermissions',
+            'rolesPermissions.removePermissions',
         ];
-        $superAdminPermissions = [
+        $adminPermissions = [
             'users.getAll',
             'users.getById',
             'users.delete',
             'users.update',
         ];
 
-        $permissionsData = array_merge($rootPermissions, $superAdminPermissions);
+        $permissionsData = array_merge($adminPermissions, $superAdminPermissions);
         $allPermissions = $this->createPermissions($permissionsData);
 
-        $rootAdmin->givePermissionTo($allPermissions);
-        $superAdmin->givePermissionTo($superAdminPermissions);
+        $superAdmin->givePermissionTo($allPermissions);
+        $admin->givePermissionTo($adminPermissions);
 
         $user = User::where('email', $defaultEmail)->first();
         $user->assignRole($superAdmin);
