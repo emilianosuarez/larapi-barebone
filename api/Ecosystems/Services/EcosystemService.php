@@ -6,6 +6,7 @@ use Api\Ecosystems\Events\EcosystemWasCreated;
 use Api\Ecosystems\Events\EcosystemWasDeleted;
 use Api\Ecosystems\Events\EcosystemWasUpdated;
 use Api\Ecosystems\Exceptions\EcosystemNotFoundException;
+use Api\Ecosystems\Exceptions\EcosystemExistsException;
 use Api\Ecosystems\Repositories\EcosystemRepository;
 use Illuminate\Auth\AuthManager;
 use Illuminate\Database\DatabaseManager;
@@ -43,11 +44,20 @@ class EcosystemService extends Service
         return $ecosystem;
     }
 
+    private function checkIfExists($name)
+    {
+        $ecosystem = $this->ecosystemRepository->getByName($name);
+        if ($ecosystem) {
+            throw new EcosystemExistsException();
+        }
+    }
+
     public function create($data)
     {
+        $this->checkIfExists($data['name']);
         $ecosystem = $this->ecosystemRepository->create($data);
 
-        $this->dispatcher->fire(new EcosystemWasCreated($ecosystem));
+        $this->dispatcher->dispatch(new EcosystemWasCreated($ecosystem));
 
         return $ecosystem;
     }
@@ -58,7 +68,7 @@ class EcosystemService extends Service
 
         $this->ecosystemRepository->update($ecosystem, $data);
 
-        $this->dispatcher->fire(new EcosystemWasUpdated($ecosystem));
+        $this->dispatcher->dispatch(new EcosystemWasUpdated($ecosystem));
 
         return $ecosystem;
     }
@@ -69,7 +79,7 @@ class EcosystemService extends Service
 
         $this->ecosystemRepository->delete($ecosystemId);
 
-        $this->dispatcher->fire(new EcosystemWasDeleted($ecosystem));
+        $this->dispatcher->dispatch(new EcosystemWasDeleted($ecosystem));
     }
 
     private function getRequestedEcosystem($ecosystemId)

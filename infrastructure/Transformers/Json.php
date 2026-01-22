@@ -2,7 +2,6 @@
 namespace Infrastructure\Transformers;
 
 use Infrastructure\Lib\Helper;
-// use Api\Ecosystems\Models\Ecosystem;
 
 class Json
 {
@@ -96,83 +95,8 @@ class Json
         return $record;
     }
 
-    // protected static function isBackAndForth($shipping)
-    // {
-    //     $isBackAndForth = $shipping->isBackAndForth();
-    //     if (! $isBackAndForth) {
-    //         return false;
-    //     }
-
-    //     $previousShipping = $shipping->previousShipping;
-    //     if ($previousShipping) {
-    //         return true;
-    //     }
-
-    //     $followingShippings = $shipping->followingShippings->filter(function ($followingShipping) {
-    //         return $followingShipping->isActive();
-    //     });
-
-    //     return $followingShippings->isNotEmpty();
-    // }
-
-    // protected static function getFieldsRevisionObject($shipping)
-    // {
-    //     if (! $shipping["fields_revision"]) {
-    //         return null;
-    //     }
-
-    //     $formatedRevisionData = $shipping["fields_revision_data"];
-    //     $formatedRevisionData = self::formatPlaceValidationData($formatedRevisionData, 'from');
-    //     $formatedRevisionData = self::formatPlaceValidationData($formatedRevisionData, 'to');
-
-    //     return $formatedRevisionData;
-    // }
-
-    // protected static function formatPlaceValidationData($revisionData, $locationType)
-    // {
-    //     if (isset($revisionData[$locationType]) && !is_array($revisionData[$locationType])) {
-    //         $revisionData["invalid_address_{$locationType}"] = $revisionData[$locationType];
-    //         unset($revisionData[$locationType]);
-    //     }
-
-    //     return $revisionData;
-    // }
-
     protected static function isCollection($data)
     {
         return is_a($data, 'Illuminate\Database\Eloquent\Collection') || is_a($data, 'Illuminate\Support\Collection');
     }
-
-    // protected static function getCourierCommission($shipping, $authUser)
-    // {
-    //     return (double) $shipping->getNetCourierCommission();
-    // }
-
-    // protected static function setCourierBenefits(&$shipping, $authUser)
-    // {
-    //     $shipping->setCourierBenefits();
-    // }
-
-    // protected static function getAuthorizedReceivers($shipping)
-    // {
-    //     if ($shipping->mustCheckAuthorizedReceiver()) {
-    //         return null;
-    //     }
-    //     return $shipping->delivery_authorized_receivers;
-    // }
-
-    // protected static function getDefaultEcosystem()
-    // {
-    //     return Ecosystem::find(Ecosystem::getDefault());
-    // }
-
-    // protected static function getTourLabel($tour, $defaultEcosystem)
-    // {
-    //     $currentEcosystemId = Helper::getEcosystemId();
-    //     if ($tour->ecosystem_id != $currentEcosystemId) {
-    //         return $defaultEcosystem->name;
-    //     }
-
-    //     return $tour->label;
-    // }
 }

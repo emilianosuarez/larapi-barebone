@@ -12,13 +12,8 @@ class EcosystemRepository extends BaseRepository
         return new Ecosystem();
     }
 
-    // public function create(array $data): Ecosystem
-    // {
-    //     $ecosystem = $this->getModel();
-
-    //     $ecosystem->fill($data);
-    //     $ecosystem->save();
-
-    //     return $ecosystem;
-    // }
+    public function getByName($name)
+    {
+        return $this->getModel()->where('name', $name)->first();
+    }
 }

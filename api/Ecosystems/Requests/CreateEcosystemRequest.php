@@ -14,7 +14,8 @@ class CreateEcosystemRequest extends ApiRequest
     public function rules()
     {
         return [
-
+            'name' => 'required|string|alpha_dash',
+            'branding' => 'required|array',
         ];
     }
 

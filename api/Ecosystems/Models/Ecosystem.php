@@ -30,11 +30,6 @@ class Ecosystem extends Model
         "backoffice_url",
     ];
 
-    public static function getDefault()
-    {
-        return config('ecosystems.default');
-    }
-
     public function getBrandingSettings($product = null)
     {
         $settings = collect($this->branding)->only(self::$brandingSettings)->all();
