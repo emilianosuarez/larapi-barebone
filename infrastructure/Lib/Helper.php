@@ -50,7 +50,7 @@ class Helper
 
     public static function getEcosystemId()
     {
-        return config('app.ecosystems.current');
+        return RequestContext::ecosystemId();
     }
 
     public static function setEcosystemFromUser($user, $product = null)
@@ -79,19 +79,9 @@ class Helper
         return null;
     }
 
-    public static function getEcosystemIdFromName($client = null)
+    private static function getEcosystemIdFromName($ecosystemName)
     {
-        if (! $client) {
-            return self::getDefaultEcosystemId();
-        }
-
-        $ecosystem = Ecosystem::getByName($client);
-
+        $ecosystem = Ecosystem::getByName($ecosystemName);
         return $ecosystem ? $ecosystem->id : null;
-    }
-
-    public static function getDefaultEcosystemId()
-    {
-        return Ecosystem::getDefault();
     }
 }

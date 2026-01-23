@@ -2,7 +2,7 @@
 
 namespace Api\Users\Repositories;
 
-use Infrastructure\Auth\User;
+use Api\Users\Models\User;
 use Infrastructure\Database\Eloquent\BaseRepository;
 
 class UserRepository extends BaseRepository

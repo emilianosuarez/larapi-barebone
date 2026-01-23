@@ -74,7 +74,6 @@ class LoginProxy
             'grant_type'    => $grantType
         ]);
 
-        $headers = ["x-bookler-ecosystem-id" => Helper::getEcosystemId()];
         $response = $this->apiConsumer->post('/oauth/token', $data);
 
         $isError = isset($data->status) && ($data->status == 'error');
