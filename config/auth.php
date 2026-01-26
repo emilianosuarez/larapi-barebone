@@ -106,6 +106,17 @@ return [
         ],
     ],
 
+    'oauth_clients' => [
+        'personal' => [
+            'id' => env('PERSONAL_CLIENT_ID'),
+            'secret' => env('PERSONAL_CLIENT_SECRET'),
+        ],
+        'password' => [
+            'id' => env('PASSWORD_CLIENT_ID'),
+            'secret' => env('PASSWORD_CLIENT_SECRET'),
+        ],
+    ],
+
     // In days
     'access_token_expires_in' => (int) env('ACCESS_TOKEN_EXPIRES_IN', 60),
 ];

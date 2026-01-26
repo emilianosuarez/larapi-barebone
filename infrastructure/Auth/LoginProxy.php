@@ -69,9 +69,9 @@ class LoginProxy
     public function proxy($grantType, array $data = [])
     {
         $data = array_merge($data, [
-            'client_id'     => env('PASSWORD_CLIENT_ID'),
-            'client_secret' => env('PASSWORD_CLIENT_SECRET'),
-            'grant_type'    => $grantType
+            'client_id' => config('auth.oauth_clients.password.id'),
+            'client_secret' => config('auth.oauth_clients.password.secret'),
+            'grant_type' => $grantType,
         ]);
 
         $response = $this->apiConsumer->post('/oauth/token', $data);
@@ -130,11 +130,6 @@ class LoginProxy
         if (! $exception) {
             $this->throwInvalidCredsException();
         }
-
-        // $code = $exception->getCode();
-        // if ($code == Constants::AUTH_REQUEST_CODE_CODE) {
-        //     throw new TwoFactorAuthCodeMissingException();
-        // }
 
         $this->throwInvalidCredsException();
     }
