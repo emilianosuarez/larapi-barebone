@@ -16,6 +16,7 @@ return [
     'env' => env('APP_ENV', 'production'),
     'acl_enabled' => env('ACL_ENABLED', true),
     'app_name_request_header' => env('APP_NAME_REQUEST_HEADER', ''),
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost-frontend'),
 
     /*
     |--------------------------------------------------------------------------
@@ -67,7 +68,7 @@ return [
     |
     */
 
-    'locale' => 'en',
+    'locale' => env('DEFAULT_LOCALE', 'en'),
 
     /*
     |--------------------------------------------------------------------------
