@@ -40,15 +40,21 @@ any workflow file is even written.
   checkout, `shivammathur/setup-php` with PHP 8.4 and extensions
   `mbstring`, `xml`, `bcmath`, `pdo_sqlite`, `sqlite3`; `composer install
   --prefer-dist --no-progress`; `vendor/bin/phpunit` (FR-003, FR-004)
-- [ ] T004 [US1] Push this feature's branch (or open a PR) and confirm in
+- [X] T004 [US1] Push this feature's branch (or open a PR) and confirm in
   GitHub's Actions tab that the workflow runs and succeeds on the current,
-  now-fixed `main`-equivalent state (US1-1, US1-2, SC-001, SC-002)
-- [ ] T005 [US1] Temporarily introduce a one-line failing assertion in any
+  now-fixed `main`-equivalent state (US1-1, US1-2, SC-001, SC-002) —
+  confirmed: run 30187638932 on commit 2ea29e8, `completed success`, 45s
+- [X] T005 [US1] Temporarily introduce a one-line failing assertion in any
   existing test, push, confirm the workflow fails and names the failing
-  test, then revert the deliberate breakage (US1-3, SC-003)
-- [ ] T006 [US1] Confirm the observed CI run duration is in the same order
+  test, then revert the deliberate breakage (US1-3, SC-003) — confirmed:
+  run 30202036861 on commit 78dc33f, `completed failure`, log shows
+  "Api\Ecosystems\Tests\EcosystemResolutionTest::test_request_with_non_numeric_ecosystem_id_is_rejected"
+  and "Failed asserting that 400 is identical to 999"; reverted in commit
+  ae5cdeb, re-verified green in run 30202082879 (`completed success`)
+- [X] T006 [US1] Confirm the observed CI run duration is in the same order
   of magnitude as local runtime (~20-30s) plus fixed setup overhead, not
-  minutes-long or hanging (US1-4, SC-004)
+  minutes-long or hanging (US1-4, SC-004) — confirmed: 45s and 42s observed
+  runs, matching local ~22-23s plus PHP/Composer setup overhead
 
 **Checkpoint**: CI is live, verified both green and red, and fast enough to
 be practical.
@@ -59,9 +65,10 @@ be practical.
 
 - [X] T007 Run the full local suite (`vendor/bin/phpunit`) once more after
   all changes to confirm no regression from the `APP_KEY` addition itself
-- [ ] T008 Cross-check every acceptance scenario in
+- [X] T008 Cross-check every acceptance scenario in
   `specs/005-continuous-integration/spec.md` against T002-T006, confirming
-  SC-001 through SC-004
+  SC-001 through SC-004 — all four confirmed against real observed Actions
+  runs (see T004-T006), not just local reasoning
 
 ---
 
