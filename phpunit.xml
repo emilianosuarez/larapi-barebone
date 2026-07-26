@@ -17,6 +17,22 @@
       </testsuite>
     </testsuites>
     <php>
+        <!-- Test-only key: protects nothing beyond the lifetime of a single
+             test run (e.g. encrypted cookies exercised in TokenLifecycleTest).
+             Never used by any deployed environment. Without it, every test
+             touching the encrypter fails with MissingAppKeyException on a
+             clean checkout with no local .env (verified empirically — see
+             specs/005-continuous-integration/research.md R1). -->
+        <env name="APP_KEY" value="base64:ILMqMVpaO6xjX9AtwWv5j3lziOJsKyI4vCpRFfNXHms="/>
+        <!-- Matches .env.example's own default. Without it, Optimus\Heimdal's
+             exception formatter replaces every error message with a generic
+             "An error occurred." regardless of exception type — masking, not
+             just the underlying error, but the specific HTTP-relevant message
+             several existing tests (e.g. RoleManagementTest's FR-006
+             regression test) assert on. Verified empirically: identical to
+             the MissingAppKeyException gap, this was silently relying on a
+             developer's local .env until tested from a clean checkout. -->
+        <env name="APP_DEBUG" value="true"/>
         <env name="APP_ENV" value="testing"/>
         <env name="CACHE_DRIVER" value="array"/>
         <env name="SESSION_DRIVER" value="array"/>
