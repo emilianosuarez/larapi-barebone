@@ -16,7 +16,7 @@ class ResetPasswordRequest extends ApiRequest
         return [
             'user_id' => 'required|int',
             'token' => 'required|string',
-            'password' => 'required|string',
+            'password' => 'required|string|confirmed',
             'password_confirmation' => 'required|string',
         ];
     }

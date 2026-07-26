@@ -24,15 +24,17 @@ class PasswordResetService
         $identifier = $request->input('identifier');
         $channel = $request->input('channel', 'email');
 
+        // Deliberately generic regardless of whether $identifier matches a
+        // user: an unauthenticated caller must not be able to enumerate
+        // registered accounts by comparing responses. See
+        // specs/004-password-reset-tests/research.md R1.
         $user = $this->userRepository->getByEmail($identifier);
-        if (!$user) {
-            throw new UserNotFoundException();
-        }
+        if ($user) {
+            $token = Password::broker()->createToken($user);
 
-        $token = Password::broker()->createToken($user);
-        
-        $resetChannel = PasswordResetChannelFactory::make($channel);
-        $resetChannel->send($user, $token);
+            $resetChannel = PasswordResetChannelFactory::make($channel);
+            $resetChannel->send($user, $token);
+        }
 
         $result = [
             'identifier' => $identifier,
