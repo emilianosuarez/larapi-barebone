@@ -2,7 +2,8 @@
 
 namespace Infrastructure\Context;
 use Illuminate\Http\Request;
-use Infrastructure\Context\Exceptions\EcosystemNotResolvedException;
+use Infrastructure\Context\Exceptions\InvalidEcosystemIdentifierException;
+use Infrastructure\Context\Exceptions\MissingEcosystemIdentifierException;
 use Infrastructure\Lib\Helper;
 
 class RequestContext
@@ -33,6 +34,14 @@ class RequestContext
         $product = $request->input("x-{$appNameRequestHeader}-product", null);
 
         if ($ecosystemId) {
+            // Validated here, not inside Helper::setEcosystemById(), because
+            // that method is also called internally via setEcosystemFromName()
+            // with an already-resolved (or null) id — never raw client text —
+            // so validating there would misclassify an unknown ecosystem name
+            // as a malformed id. See specs/002-ecosystem-resolution-validation/research.md R2.
+            if (! preg_match('/^\d+$/', (string) $ecosystemId)) {
+                throw new InvalidEcosystemIdentifierException();
+            }
             $ecosystem = Helper::setEcosystemById($ecosystemId, $product);
         } elseif ($ecosystemName) {
             $ecosystem = Helper::setEcosystemFromName($ecosystemName, $product);
@@ -41,12 +50,12 @@ class RequestContext
             // application requires ecosystem resolution (Constitution Principle
             // II) — silently proceeding here would let ecosystem-scoped queries
             // (EcosystemScope) run unfiltered across every tenant.
-            throw new EcosystemNotResolvedException();
+            throw new MissingEcosystemIdentifierException();
         }
 
-        // Helper::setEcosystemById()/setEcosystemFromName() already throw when
-        // the identifier doesn't match any Ecosystem, so $ecosystem is always
-        // resolved here.
+        // Helper::setEcosystemById()/setEcosystemFromName() already throw
+        // UnknownEcosystemException when the identifier doesn't match any
+        // Ecosystem, so $ecosystem is always resolved here.
         self::setEcosystemId($ecosystem->id);
     }
 

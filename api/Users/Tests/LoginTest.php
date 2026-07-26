@@ -103,6 +103,8 @@ class LoginTest extends TestCase
      * Edge Case (shared guard with api/Ecosystems/Tests/EcosystemResolutionTest.php):
      * login must not proceed at all without a resolvable ecosystem — asserted
      * here too because it's part of this endpoint's documented contract.
+     * Status is 400 (client omitted required information), not 404 — see
+     * specs/002-ecosystem-resolution-validation/contracts/ecosystem-resolution-errors.md.
      */
     public function test_login_without_a_resolvable_ecosystem_is_rejected(): void
     {
@@ -111,6 +113,6 @@ class LoginTest extends TestCase
             'password' => 'irrelevant',
         ]);
 
-        $response->assertNotFound();
+        $response->assertStatus(400);
     }
 }

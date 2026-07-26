@@ -4,10 +4,10 @@ namespace Infrastructure\Context\Exceptions;
 
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
-class EcosystemNotResolvedException extends NotFoundHttpException
+class UnknownEcosystemException extends NotFoundHttpException implements EcosystemResolutionException
 {
     public function __construct()
     {
-        parent::__construct('Ecosystem could not be resolved for this request.');
+        parent::__construct('Ecosystem not found.');
     }
 }

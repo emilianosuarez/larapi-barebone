@@ -89,6 +89,13 @@ x-myapp-ecosystem-name: test
 
 Only one of these headers is required.
 
+### Resolution Errors
+
+- Missing both headers → `400 Bad Request`.
+- A header is present but doesn't match any ecosystem (or `ecosystem-id` isn't
+  a valid non-negative integer) → `404 Not Found` for an unknown ecosystem,
+  `400 Bad Request` for a malformed `ecosystem-id`.
+
 ---
 
 ## Architecture Overview
@@ -259,7 +266,7 @@ The result is a **lean but opinionated foundation** for modern Laravel APIs.
 
 ## Roadmap
 
-- Improve ecosystem resolution and validation
+- ~~Improve ecosystem resolution and validation~~ — done: correct 400/404 semantics and input validation, see `infrastructure/Context/Exceptions/` and `infrastructure/Context/Tests/`
 - ~~Add automated tests for multitenancy and authentication flows~~ — done: see `api/Ecosystems/Tests/` and `api/Users/Tests/`
 
 

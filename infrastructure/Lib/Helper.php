@@ -4,8 +4,8 @@ namespace Infrastructure\Lib;
 
 use Api\Ecosystems\Models\Ecosystem;
 use Illuminate\Support\Facades\Auth;
+use Infrastructure\Context\Exceptions\UnknownEcosystemException;
 use Infrastructure\Context\RequestContext;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class Helper
 {
@@ -20,7 +20,7 @@ class Helper
     {
         $ecosystem = Ecosystem::find($ecosystemId);
         if (! $ecosystem) {
-            throw new NotFoundHttpException(__("Ecosystem not found"));
+            throw new UnknownEcosystemException();
         }
         return $ecosystem;
     }
