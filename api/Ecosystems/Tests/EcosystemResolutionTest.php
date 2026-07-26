@@ -105,9 +105,7 @@ class EcosystemResolutionTest extends TestCase
             'x-testapp-ecosystem-id' => 'not-a-number',
         ]);
 
-        // TEMP: deliberately wrong assertion to verify CI catches a red run
-        // (specs/005-continuous-integration T005). Reverted immediately after.
-        $response->assertStatus(999);
+        $response->assertStatus(400);
     }
 
     /**
