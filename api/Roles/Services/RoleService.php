@@ -3,6 +3,7 @@
 namespace Api\Roles\Services;
 
 use Infrastructure\Http\Service;
+use Api\Permissions\Exceptions\PermissionNotFoundException;
 use Api\Roles\Events\RoleWasCreated;
 use Api\Roles\Events\RoleWasDeleted;
 use Api\Roles\Events\RoleWasUpdated;
@@ -131,8 +132,7 @@ class RoleService extends Service
         $permissions = $this->permissionRepository->getWhereIn('id', $permissionIds);
 
         if (count($permissionIds) !== $permissions->count()) {
-            $missing = array_diff($permissionIds, $permissions->pluck('id')->toArray());
-            throw new RoleNotFoundException($missing[0]);
+            throw new PermissionNotFoundException();
         }
 
         return $permissions;

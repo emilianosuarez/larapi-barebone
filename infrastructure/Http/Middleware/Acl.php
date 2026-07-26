@@ -4,6 +4,7 @@ namespace Infrastructure\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Spatie\Permission\Models\Role;
@@ -41,8 +42,16 @@ class Acl
         foreach ($roles as $roleName) {
             $role = Role::findByName($roleName);
             foreach ($rolesOrPermissions as $permissionName) {
-                if ($role->hasPermissionTo($permissionName)) {
-                    $permissions[$permissionName] = true;
+                try {
+                    if ($role->hasPermissionTo($permissionName)) {
+                        $permissions[$permissionName] = true;
+                    }
+                } catch (PermissionDoesNotExist $e) {
+                    // The endpoint requires a permission that has never been
+                    // created (e.g. nobody has POSTed /api/permissions for
+                    // it yet). Treat that the same as "this role doesn't
+                    // have it" instead of letting spatie's
+                    // InvalidArgumentException surface as an unrelated 500.
                 }
             }
         }

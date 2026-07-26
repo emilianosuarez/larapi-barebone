@@ -2,6 +2,9 @@
 
 namespace Api\Permissions\Models;
 
+use Database\Factories\PermissionFactory;
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Infrastructure\Database\Eloquent\Model;
 use Spatie\Permission\Models\Permission as PermissionBase;
 
@@ -30,6 +33,13 @@ use Spatie\Permission\Models\Permission as PermissionBase;
  */
 class Permission extends PermissionBase
 {
+    use HasFactory;
+
+    protected static function newFactory(): Factory
+    {
+        return PermissionFactory::new();
+    }
+
     protected $fillable = [
         'name',
         'guard_name',
