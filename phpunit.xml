@@ -10,7 +10,7 @@
          stopOnFailure="false">
     <testsuites>
       <testsuite name="Api">
-          <directory>./Api/</directory>
+          <directory>./api/</directory>
       </testsuite>
       <testsuite name="Infrastructure">
          <directory>./infrastructure/</directory>
@@ -21,5 +21,10 @@
         <env name="CACHE_DRIVER" value="array"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="QUEUE_DRIVER" value="sync"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="APP_NAME_REQUEST_HEADER" value="testapp"/>
+        <env name="PASSWORD_CLIENT_ID" value="1"/>
+        <env name="PASSWORD_CLIENT_SECRET" value="test-secret"/>
     </php>
 </phpunit>

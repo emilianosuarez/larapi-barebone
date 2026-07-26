@@ -2,6 +2,7 @@
 
 namespace Infrastructure\Context;
 use Illuminate\Http\Request;
+use Infrastructure\Context\Exceptions\EcosystemNotResolvedException;
 use Infrastructure\Lib\Helper;
 
 class RequestContext
@@ -31,18 +32,22 @@ class RequestContext
         }
         $product = $request->input("x-{$appNameRequestHeader}-product", null);
 
-        $ecosystem = null;
         if ($ecosystemId) {
             $ecosystem = Helper::setEcosystemById($ecosystemId, $product);
         } elseif ($ecosystemName) {
             $ecosystem = Helper::setEcosystemFromName($ecosystemName, $product);
         } else {
-            Helper::setEcosystemSettings($ecosystem, $product);
+            // No ecosystem-identifying header at all. Every route in this
+            // application requires ecosystem resolution (Constitution Principle
+            // II) — silently proceeding here would let ecosystem-scoped queries
+            // (EcosystemScope) run unfiltered across every tenant.
+            throw new EcosystemNotResolvedException();
         }
 
-        if ($ecosystem) {
-            self::setEcosystemId($ecosystem->id);
-        }
+        // Helper::setEcosystemById()/setEcosystemFromName() already throw when
+        // the identifier doesn't match any Ecosystem, so $ecosystem is always
+        // resolved here.
+        self::setEcosystemId($ecosystem->id);
     }
 
     public static function setEcosystemId(int $ecosystemId): void

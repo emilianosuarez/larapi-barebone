@@ -8,4 +8,5 @@ Homestead.json
 /storage/*.key
 *code-workspace
 composer.lock
+.phpunit.result.cache
 

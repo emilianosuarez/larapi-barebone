@@ -260,7 +260,7 @@ The result is a **lean but opinionated foundation** for modern Laravel APIs.
 ## Roadmap
 
 - Improve ecosystem resolution and validation
-- Add automated tests for multitenancy and authentication flows
+- ~~Add automated tests for multitenancy and authentication flows~~ — done: see `api/Ecosystems/Tests/` and `api/Users/Tests/`
 
 
 ---
