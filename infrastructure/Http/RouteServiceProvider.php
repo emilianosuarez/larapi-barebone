@@ -28,6 +28,31 @@ class RouteServiceProvider extends ServiceProvider
                 $request->user()?->id ?: $request->ip()
             );
         });
+
+        // Dedicated, stricter limiters for the endpoints that are actually
+        // brute-forceable/enumerable: login (password guessing),
+        // forgot-password (identifier enumeration/notification spam), and
+        // reset-password (token guessing). These stack on top of the
+        // general 'api' limiter above (registered as additional
+        // route-specific middleware, not a replacement) — see
+        // specs/007-auth-rate-limiting/research.md.
+        RateLimiter::for('login', function (Request $request) {
+            return [
+                Limit::perMinute(5)->by($request->ip() . '|' . $request->input('email')),
+                Limit::perMinute(20)->by($request->ip()),
+            ];
+        });
+
+        RateLimiter::for('password-forgot', function (Request $request) {
+            return [
+                Limit::perMinute(3)->by($request->ip() . '|' . $request->input('identifier')),
+                Limit::perMinute(10)->by($request->ip()),
+            ];
+        });
+
+        RateLimiter::for('password-reset', function (Request $request) {
+            return Limit::perMinute(10)->by($request->ip());
+        });
     }
 
     protected function loadApiRoutes(): void
