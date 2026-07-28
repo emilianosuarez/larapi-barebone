@@ -28,6 +28,20 @@ class EcosystemCacheTest extends TestCase
     use RefreshDatabase;
     use SetsUpPassportOAuthClient;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Every probe here goes through POST /api/login, which always needs
+        // Passport's keys/OAuth client to process the request at all — even
+        // one that will fail on bad credentials — not just the tests that
+        // expect a successful login. Locally this was masked by
+        // storage/oauth-*.key already existing from prior local runs; a
+        // clean CI checkout caught it (see quickstart.md's "no .env, no
+        // pre-generated keys" premise, same class of gap 005 exists to
+        // catch).
+        $this->setUpPassportOAuthClient();
+    }
+
     protected function tearDown(): void
     {
         RequestContext::clear();
@@ -114,7 +128,6 @@ class EcosystemCacheTest extends TestCase
      */
     public function test_rename_invalidates_old_and_new_name_immediately(): void
     {
-        $this->setUpPassportOAuthClient();
         $ecosystem = Ecosystem::factory()->create(['name' => 'before-rename']);
         $token = $this->createAuthorizedCallerToken($ecosystem, ['ecosystems.update']);
 
@@ -143,7 +156,6 @@ class EcosystemCacheTest extends TestCase
      */
     public function test_delete_invalidates_cache_immediately(): void
     {
-        $this->setUpPassportOAuthClient();
         $ecosystem = Ecosystem::factory()->create(['name' => 'to-be-deleted']);
 
         // The admin lives in a separate ecosystem — the target ecosystem
