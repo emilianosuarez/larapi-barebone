@@ -5,19 +5,20 @@ namespace Api\Ecosystems;
 use Api\Ecosystems\Events\EcosystemWasCreated;
 use Api\Ecosystems\Events\EcosystemWasDeleted;
 use Api\Ecosystems\Events\EcosystemWasUpdated;
+use Api\Ecosystems\Listeners\InvalidateEcosystemCache;
 use Infrastructure\Events\EventServiceProvider;
 
 class EcosystemServiceProvider extends EventServiceProvider
 {
     protected $listen = [
         EcosystemWasCreated::class => [
-            // listeners for when a user is created
+            InvalidateEcosystemCache::class,
         ],
         EcosystemWasDeleted::class => [
-            // listeners for when a user is deleted
+            InvalidateEcosystemCache::class,
         ],
         EcosystemWasUpdated::class => [
-            // listeners for when a user is updated
+            InvalidateEcosystemCache::class,
         ]
     ];
 }

@@ -60,7 +60,7 @@ return [
 
         'redis' => [
             'driver' => 'redis',
-            'connection' => 'default',
+            'connection' => 'cache',
         ],
 
     ],
@@ -77,8 +77,4 @@ return [
     */
 
     'prefix' => 'laravel',
-
-    // To add other prefix separate with | (Example: /^Key1|Key2/)
-    'localKeysPrefixPattern' => '/^table-has_ecosystem_field:/',
-    'redis_connection' => env('REDIS_CACHE_CONNECTION', 'cache'),
 ];

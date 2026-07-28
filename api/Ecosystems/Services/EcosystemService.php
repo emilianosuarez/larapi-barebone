@@ -65,10 +65,11 @@ class EcosystemService extends Service
     public function update($ecosystemId, array $data)
     {
         $ecosystem = $this->getRequestedEcosystem($ecosystemId);
+        $previousName = $ecosystem->name;
 
         $this->ecosystemRepository->update($ecosystem, $data);
 
-        $this->dispatcher->dispatch(new EcosystemWasUpdated($ecosystem));
+        $this->dispatcher->dispatch(new EcosystemWasUpdated($ecosystem, $previousName));
 
         return $ecosystem;
     }

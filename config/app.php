@@ -163,6 +163,7 @@ return [
         Infrastructure\Auth\AuthServiceProvider::class,
         Infrastructure\Http\RouteServiceProvider::class,
         Spatie\Permission\PermissionServiceProvider::class,
+        Api\Ecosystems\EcosystemServiceProvider::class,
     ],
 
     /*
