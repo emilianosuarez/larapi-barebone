@@ -6,6 +6,7 @@
     "type": "project",
     "require": {
         "php": "^8.4",
+        "darkaonline/l5-swagger": "^11.1",
         "emilianosuarez/api-consumer": "1.0.0",
         "emilianosuarez/bruno": "1.0.0",
         "emilianosuarez/distributed-laravel": "^1.0",

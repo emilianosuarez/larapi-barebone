@@ -7,30 +7,17 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Infrastructure\Database\Eloquent\Model;
 use Spatie\Permission\Models\Permission as PermissionBase;
+use OpenApi\Attributes as OA;
 
-/**
- *  @OA\Schema(
- *      schema="Permission",
- *      required={"name", "guard_name"},
- *      @OA\Property(
- *          property="id",
- *          type="integer",
- *          description="ID",
- *      ),
- *     @OA\Property(
- *          property="name",
- *          type="string",
- *          description="Permission's name",
- *          example="users.getAll"
- *    ),
- *     @OA\Property(
- *          property="guard_name",
- *          type="string",
- *          description="permission guard's name",
- *          example="api"
- *    ),
- *  )
- */
+#[OA\Schema(
+    schema: "Permission",
+    required: ["name", "guard_name"],
+    properties: [
+        new OA\Property(property: "id", type: "integer", description: "ID"),
+        new OA\Property(property: "name", type: "string", description: "Permission's name", example: "users.getAll"),
+        new OA\Property(property: "guard_name", type: "string", description: "permission guard's name", example: "api"),
+    ],
+)]
 class Permission extends PermissionBase
 {
     use HasFactory;

@@ -42,5 +42,10 @@
         <env name="APP_NAME_REQUEST_HEADER" value="testapp"/>
         <env name="PASSWORD_CLIENT_ID" value="1"/>
         <env name="PASSWORD_CLIENT_SECRET" value="test-secret"/>
+        <!-- Forces the OpenAPI spec to regenerate from current #[OA\...]
+             attributes on every request in the testing env, so
+             OpenApiDocumentationTest always checks live output rather than
+             a stale cached storage/api-docs/api-docs.json. -->
+        <env name="L5_SWAGGER_GENERATE_ALWAYS" value="true"/>
     </php>
 </phpunit>

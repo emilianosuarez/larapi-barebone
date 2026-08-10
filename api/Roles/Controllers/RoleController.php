@@ -8,6 +8,7 @@ use Api\Roles\Requests\CreateRoleRequest;
 use Api\Roles\Services\RoleService;
 use Infrastructure\Transformers\Json;
 use Api\Roles\Requests\RolePermissionsRequest;
+use OpenApi\Attributes as OA;
 
 class RoleController extends Controller
 {
@@ -18,27 +19,25 @@ class RoleController extends Controller
         $this->roleService = $roleService;
     }
 
-    /**
-     * @OA\Get(
-     *   path="/roles",
-     *   tags={"roles"},
-     *   summary="List all Roles",
-     *   @OA\Parameter(
-     *      name="filters",
-     *      in="query",
-     *      @OA\Schema(type="string"),
-     *   ),
-     *   security={
-     *      {"oauth2_security": {}},
-     *   },
-     *   @OA\Response(response=200, description="OK"),
-     *   @OA\Response(response=401, description="Unauthorized"),
-     * )
-     *
-     * List all Roles.
-     *
-     * @return \Illuminate\Http\Response
-    */
+    #[OA\Get(
+        path: "/roles",
+        tags: ["roles"],
+        summary: "List all Roles",
+        parameters: [
+            new OA\Parameter(
+                name: "filters",
+                in: "query",
+                schema: new OA\Schema(type: "string"),
+            ),
+        ],
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "OK"),
+            new OA\Response(response: 401, description: "Unauthorized"),
+        ],
+    )]
     public function getAll()
     {
         $resourceOptions = $this->parseResourceOptions();
@@ -49,34 +48,37 @@ class RoleController extends Controller
         return Json::response($parsedData, 200, $data['pagination']);
     }
 
-    /**
-     * @OA\Get(
-     *     path="/roles/{id}",
-     *     tags={"roles"},
-     *     summary="Fetch a Role",
-     *     @OA\Parameter(
-     *          name="id",
-     *          in="path",
-     *          required=true,
-     *          @OA\Schema(type="integer"),
-     *          description="UI",
-     *      ),
-     *    @OA\Parameter(
-     *          name="filters",
-     *          in="query",
-     *          @OA\Schema(type="string"),
-     *    ),
-     *     @OA\Response(
-     *          response=200,
-     *          description="OK",
-     *          @OA\JsonContent(ref="#/components/schemas/Role")
-     *      ),
-     *     @OA\Response(response=404, description="Not found"),
-     *   security={
-     *      {"oauth2_security": {}},
-     *   },
-     * ),
-     */
+    #[OA\Get(
+        path: "/roles/{id}",
+        tags: ["roles"],
+        summary: "Fetch a Role",
+        parameters: [
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer"),
+                description: "Role ID",
+            ),
+            new OA\Parameter(
+                name: "filters",
+                in: "query",
+                schema: new OA\Schema(type: "string"),
+            ),
+        ],
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "OK",
+                content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+            ),
+            new OA\Response(response: 401, description: "Unauthorized"),
+            new OA\Response(response: 404, description: "Not found"),
+        ],
+    )]
     public function getById($roleId)
     {
         $resourceOptions = $this->parseResourceOptions();
@@ -88,27 +90,23 @@ class RoleController extends Controller
         return Json::response($parsedData);
     }
 
-    /**
-     * @OA\Post(
-     *   path="/roles",
-     *   tags={"roles"},
-     *   summary="Create a Role",
-     *   @OA\RequestBody(
-     *          @OA\JsonContent(ref="#/components/schemas/Role"),
-     *          description="Role object"
-     *   ),
-     *   security={
-     *      {"oauth2_security": {}},
-     *   },
-     *   @OA\Response(response=201, description="Created"),
-     *   @OA\Response(response=401, description="Unauthorized"),
-     *   @OA\Response(response=422, description="Data validation error")
-     * )
-     *
-     * Create a Role.
-     *
-     * @return \Illuminate\Http\Response
-    */
+    #[OA\Post(
+        path: "/roles",
+        tags: ["roles"],
+        summary: "Create a Role",
+        requestBody: new OA\RequestBody(
+            description: "Role object",
+            content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+        ),
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(response: 201, description: "Created"),
+            new OA\Response(response: 401, description: "Unauthorized"),
+            new OA\Response(response: 422, description: "Data validation error"),
+        ],
+    )]
     public function create(CreateRoleRequest $request)
     {
         $data = $request->all();
@@ -120,30 +118,32 @@ class RoleController extends Controller
         return Json::response($this->roleService->create($data), 201);
     }
 
-    /**
-     * @OA\Patch(
-     *     path="/roles/{id}",
-     *     tags={"roles"},
-     *     summary="Update a Role",
-     *     @OA\Parameter(
-     *          name="id",
-     *          in="path",
-     *          required=true,
-     *          @OA\Schema(type="integer"),
-     *          description="Role ID",
-     *      ),
-     *      @OA\RequestBody(
-     *          @OA\JsonContent(ref="#/components/schemas/Role"),
-     *          description="Role object"
-     *      ),
-     *   security={
-     *      {"oauth2_security": {}},
-     *   },
-     *   @OA\Response(response=204, description="Updated"),
-     *   @OA\Response(response=401, description="Unauthorized"),
-     *   @OA\Response(response=422, description="Data validation error")
-     * ),
-     */
+    #[OA\Patch(
+        path: "/roles/{id}",
+        tags: ["roles"],
+        summary: "Update a Role",
+        parameters: [
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer"),
+                description: "Role ID",
+            ),
+        ],
+        requestBody: new OA\RequestBody(
+            description: "Role object",
+            content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+        ),
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(response: 204, description: "Updated"),
+            new OA\Response(response: 401, description: "Unauthorized"),
+            new OA\Response(response: 422, description: "Data validation error"),
+        ],
+    )]
     public function update($roleId, Request $request)
     {
         $data = $request->all();
@@ -151,91 +151,100 @@ class RoleController extends Controller
         return Json::response($this->roleService->update($roleId, $data));
     }
 
-    /**
-     * @OA\Delete(
-     *     path="/roles/{id}",
-     *     tags={"roles"},
-     *     summary="Delete a Role",
-     *     @OA\Parameter(
-     *          name="id",
-     *          in="path",
-     *          required=true,
-     *          @OA\Schema(type="integer"),
-     *          description="UI",
-     *      ),
-     *     @OA\Response(
-     *          response=204,
-     *          description="Delete a role",
-     *          @OA\JsonContent(ref="#/components/schemas/Role")
-     *      ),
-     *   security={
-     *      {"oauth2_security": {}},
-     *   },
-     * ),
-     */
+    #[OA\Delete(
+        path: "/roles/{id}",
+        tags: ["roles"],
+        summary: "Delete a Role",
+        parameters: [
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer"),
+                description: "Role ID",
+            ),
+        ],
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(
+                response: 204,
+                description: "Delete a role",
+                content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+            ),
+            new OA\Response(response: 401, description: "Unauthorized"),
+        ],
+    )]
     public function delete($roleId)
     {
         return Json::response($this->roleService->delete($roleId));
     }
 
-    /**
-     * @OA\Post(
-     *     path="/roles/{id}/permissions",
-     *     tags={"roles"},
-     *     summary="Add Permission(s) to a Role",
-     *     @OA\Parameter(
-     *          name="id",
-     *          in="path",
-     *          required=true,
-     *          @OA\Schema(type="integer"),
-     *          description="UUID",
-     *      ),
-     *      @OA\RequestBody(
-     *          @OA\JsonContent(ref="#/components/schemas/ExampleArray"),
-     *          description="Permission ID",
-     *     ),
-     *      @OA\Response(
-     *          response=200,
-     *          description="Role Permission(s) attached OK",
-     *          @OA\JsonContent(ref="#/components/schemas/Role")
-     *      ),
-     *      security={
-     *          {"oauth2_security": {}},
-     *      },
-     * ),
-     */
+    #[OA\Post(
+        path: "/roles/{id}/permissions",
+        tags: ["roles"],
+        summary: "Add Permission(s) to a Role",
+        parameters: [
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer"),
+                description: "Role ID",
+            ),
+        ],
+        requestBody: new OA\RequestBody(
+            description: "Array of Permission IDs to attach",
+            content: new OA\JsonContent(ref: "#/components/schemas/PermissionIdArray"),
+        ),
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Role Permission(s) attached OK",
+                content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+            ),
+            new OA\Response(response: 401, description: "Unauthorized"),
+        ],
+    )]
     public function addPermissions($roleId, RolePermissionsRequest $request)
     {
         $permissions = $request->all();
         return Json::response($this->roleService->addPermissions($roleId, $permissions));
     }
 
-    /**
-     * @OA\Delete(
-     *     path="/roles/{id}/permissions",
-     *     tags={"roles"},
-     *     summary="Delete Role's Permission(s)",
-     *     @OA\Parameter(
-     *          name="id",
-     *          in="path",
-     *          required=true,
-     *          @OA\Schema(type="integer"),
-     *          description="UUID",
-     *      ),
-     *      @OA\RequestBody(
-     *          @OA\JsonContent(ref="#/components/schemas/ExampleArray"),
-     *          description="Permission ID",
-     *     ),
-     *      @OA\Response(
-     *          response=200,
-     *          description="Role Permission(s) deleted OK",
-     *          @OA\JsonContent(ref="#/components/schemas/Role")
-     *      ),
-     *      security={
-     *          {"oauth2_security": {}},
-     *      },
-     * ),
-     */
+    #[OA\Delete(
+        path: "/roles/{id}/permissions",
+        tags: ["roles"],
+        summary: "Delete Role's Permission(s)",
+        parameters: [
+            new OA\Parameter(
+                name: "id",
+                in: "path",
+                required: true,
+                schema: new OA\Schema(type: "integer"),
+                description: "Role ID",
+            ),
+        ],
+        requestBody: new OA\RequestBody(
+            description: "Array of Permission IDs to detach",
+            content: new OA\JsonContent(ref: "#/components/schemas/PermissionIdArray"),
+        ),
+        security: [
+            ["oauth2_security" => []],
+        ],
+        responses: [
+            new OA\Response(
+                response: 200,
+                description: "Role Permission(s) deleted OK",
+                content: new OA\JsonContent(ref: "#/components/schemas/Role"),
+            ),
+            new OA\Response(response: 401, description: "Unauthorized"),
+        ],
+    )]
     public function removePermissions($roleId, RolePermissionsRequest $request)
     {
         $permissions = $request->all();

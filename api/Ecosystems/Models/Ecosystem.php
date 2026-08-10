@@ -6,7 +6,20 @@ use Database\Factories\EcosystemFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use OpenApi\Attributes as OA;
 
+#[OA\Schema(
+    schema: "Ecosystem",
+    required: ["name", "branding"],
+    properties: [
+        new OA\Property(property: "id", type: "integer", description: "ID"),
+        new OA\Property(property: "name", type: "string", description: "Ecosystem's name", example: "acme"),
+        new OA\Property(property: "description", type: "string", description: "Ecosystem's description"),
+        new OA\Property(property: "branding", type: "object", description: "Branding settings (logo, emails, urls, etc.)"),
+        new OA\Property(property: "front_config", type: "object", description: "Front-end configuration"),
+        new OA\Property(property: "hostname", type: "string", description: "Ecosystem's hostname"),
+    ],
+)]
 class Ecosystem extends Model
 {
     use HasFactory;

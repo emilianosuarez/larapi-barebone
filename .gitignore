@@ -6,6 +6,7 @@ Homestead.json
 .env
 .DS_Store
 /storage/*.key
+/storage/api-docs
 *code-workspace
 composer.lock
 .phpunit.result.cache

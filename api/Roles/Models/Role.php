@@ -7,24 +7,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Infrastructure\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role as RoleBase;
+use OpenApi\Attributes as OA;
 
-/**
- * @OA\Schema(
- *     schema="Role",
- *     required={"name"},
- *     @OA\Property(
- *          property="id",
- *          type="integer",
- *          description="ID",
- *    ),
- *     @OA\Property(
- *          property="name",
- *          type="string",
- *          description="Role's name",
- *          example="Administrator"
- *    ),
- * )
- */
+#[OA\Schema(
+    schema: "Role",
+    required: ["name"],
+    properties: [
+        new OA\Property(property: "id", type: "integer", description: "ID"),
+        new OA\Property(property: "name", type: "string", description: "Role's name", example: "Administrator"),
+    ],
+)]
 class Role extends RoleBase
 {
     use HasFactory;
